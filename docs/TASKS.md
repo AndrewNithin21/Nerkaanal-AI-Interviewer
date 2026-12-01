@@ -46,15 +46,15 @@
 ## Phase 0 — Foundations (3 d)
 **Epic: repo-setup**
 - [x] T0.1 Fix `.gitignore` for the monorepo. The current Python template ignores `lib/`, which would hide `apps/web/lib`. Add Node, Next.js and IDE entries. — 0.1 d
-- [ ] T0.2 Scaffold the monorepo layout (`apps/web`, `apps/api`, `apps/agent`, `packages/core`, `evals`, `data`, `infra`, `docs`) — 0.5 d · T0.1
-- [ ] T0.3 Set up the uv workspace (Python 3.12) and the pnpm workspace. Pin versions with lockfiles. — 0.25 d · T0.2
-- [ ] T0.4 Configure the tooling: Ruff, mypy strict, ESLint, Prettier, pre-commit, commitlint, gitleaks — 0.5 d · T0.3 · AC NFR-MAINT-02
-- [ ] T0.5 `Makefile`: `dev`, `test`, `lint`, `typecheck`, `evals`, `seed`, `gen-client`, `migrate` — 0.25 d
-- [ ] T0.6 docker-compose with Postgres+pgvector, Redis, MinIO and `livekit-server --dev`. Add health checks. — 0.5 d
-- [ ] T0.7 FastAPI skeleton: settings, structlog, `/healthz` `/readyz`, problem+json error handler, request-ID middleware — 0.5 d
-- [ ] T0.8 Next.js skeleton with design tokens (DESIGN §3), fonts, shadcn/ui init, light/dark theme, and a placeholder landing page — 0.5 d
-- [ ] T0.9 GitHub Actions `ci.yml` with path filters: lint, typecheck and test for Python and JS. Add CodeQL, Dependabot and release-please. — 0.5 d · AC NFR-SEC-02
-- [ ] T0.10 Community files: LICENSE (MIT), CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, issue/PR templates (the PR template asks for AC IDs), CODEOWNERS — 0.25 d
+- [x] T0.2 Scaffold the monorepo layout (`apps/web`, `apps/api`, `apps/agent`, `packages/core`, `evals`, `data`, `infra`, `docs`) — 0.5 d · T0.1
+- [x] T0.3 Set up the uv workspace (Python 3.12) and the pnpm workspace. Pin versions with lockfiles. — 0.25 d · T0.2
+- [x] T0.4 Configure the tooling: Ruff, mypy strict, ESLint, Prettier, pre-commit, Conventional Commits hook, gitleaks — 0.5 d · T0.3 · AC NFR-MAINT-02
+- [x] T0.5 `Makefile`: `dev`, `test`, `lint`, `typecheck`, `evals`, `seed`, `gen-client`, `migrate` — 0.25 d
+- [x] T0.6 docker-compose with Postgres+pgvector, Redis, S3 (SeaweedFS; MinIO images are no longer published) and `livekit-server --dev`. Add health checks. — 0.5 d
+- [x] T0.7 FastAPI skeleton: settings, structlog, `/healthz` `/readyz`, problem+json error handler, request-ID middleware — 0.5 d
+- [x] T0.8 Next.js skeleton with design tokens (DESIGN §3), fonts, shadcn/ui init, light/dark theme, and a placeholder landing page — 0.5 d
+- [x] T0.9 GitHub Actions `ci.yml` with path filters: lint, typecheck and test for Python and JS. Add CodeQL, Dependabot and release-please. — 0.5 d · AC NFR-SEC-02
+- [x] T0.10 Community files: LICENSE (MIT), CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, issue/PR templates (the PR template asks for AC IDs), CODEOWNERS — 0.25 d
 
 **Exit:** `make dev` starts everything locally and CI is green on `main`.
 
@@ -93,7 +93,7 @@
 - [ ] T2.5 Retrieval: pgvector HNSW + filters + MMR diversity — 0.5 d
 
 **Epic: setup**
-- [ ] T2.6 Résumé upload to R2/MinIO, validation, parse job (ARQ), highlights — 0.75 d · AC FR-SETUP-03.*
+- [ ] T2.6 Résumé upload to R2 (SeaweedFS locally), validation, parse job (ARQ), highlights — 0.75 d · AC FR-SETUP-03.*
 - [ ] T2.7 JD → competency matrix extraction endpoint — 0.5 d · AC FR-SETUP-02.*
 - [ ] T2.8 Planner job (matrix + résumé → plan) and frozen plans for the 3 demo presets — 0.75 d · AC FR-SETUP-04.*, FR-ACC-01.2
 - [ ] T2.9 Web: 4-step setup wizard, consent screen, plan preview; landing "Try a demo" preset picker — 1 d · AC FR-SETUP-01/07

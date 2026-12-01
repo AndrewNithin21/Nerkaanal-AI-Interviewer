@@ -1,0 +1,146 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Design tokens: docs/DESIGN.md §3 ("Ink & Turmeric").
+   Variable names follow shadcn/ui so generated components pick them up.
+   Dark mode follows the OS setting (no manual toggle yet). */
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+:root {
+  --radius: 0.75rem;
+
+  --background: #fafaf7;
+  --foreground: #14161f;
+  --card: #ffffff;
+  --card-foreground: #14161f;
+  --popover: #ffffff;
+  --popover-foreground: #14161f;
+  --primary: #2b2f8f;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f2ee;
+  --secondary-foreground: #14161f;
+  --muted: #f2f2ee;
+  --muted-foreground: #5b5f6e;
+  --accent: #f2f2ee;
+  --accent-foreground: #14161f;
+  --destructive: #c2362f;
+  --border: #e4e4de;
+  --input: #e4e4de;
+  --ring: #2b2f8f;
+
+  --turmeric: #e0a100;
+  --success: #1f8a55;
+  --warning: #b76e00;
+  --info: #2563a8;
+
+  /* Score scale 1–5 (always shown with number + label, never color alone) */
+  --score-1: #c2362f;
+  --score-2: #d9792b;
+  --score-3: #c9a227;
+  --score-4: #5b9e4d;
+  --score-5: #1f8a55;
+  --chart-1: var(--primary);
+  --chart-2: var(--turmeric);
+  --chart-3: var(--success);
+  --chart-4: var(--info);
+  --chart-5: var(--score-2);
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px rgb(0 0 0 / 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b0d14;
+    --foreground: #ecedf2;
+    --card: #12151f;
+    --card-foreground: #ecedf2;
+    --popover: #12151f;
+    --popover-foreground: #ecedf2;
+    --primary: #8b90f7;
+    --primary-foreground: #0b0d14;
+    --secondary: #1a1e2b;
+    --secondary-foreground: #ecedf2;
+    --muted: #1a1e2b;
+    --muted-foreground: #9599a8;
+    --accent: #1a1e2b;
+    --accent-foreground: #ecedf2;
+    --destructive: #f2685f;
+    --border: #262b3a;
+    --input: #262b3a;
+    --ring: #8b90f7;
+
+    --turmeric: #f5b82e;
+    --success: #3fcf8e;
+    --warning: #f0a63a;
+    --info: #6aa8f0;
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-fraunces);
+  --font-mono: var(--font-jetbrains-mono);
+  --font-tamil: var(--font-noto-tamil);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-turmeric: var(--turmeric);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-score-1: var(--score-1);
+  --color-score-2: var(--score-2);
+  --color-score-3: var(--score-3);
+  --color-score-4: var(--score-4);
+  --color-score-5: var(--score-5);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --shadow-card: var(--shadow-card);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

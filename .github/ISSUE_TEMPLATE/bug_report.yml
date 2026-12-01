@@ -1,0 +1,32 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Start a demo interview\n2. ...\n3. ..."
+    validations: { required: true }
+  - type: input
+    id: request_id
+    attributes:
+      label: Request ID
+      description: Shown on error screens and in the `X-Request-ID` response header, if you have one.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Web UI, Voice interview, Coding round, Report/evaluation, API, Docs, Other]
+    validations: { required: true }
+  - type: input
+    id: env
+    attributes:
+      label: Browser / OS
+      placeholder: Chrome 140 on Windows 11

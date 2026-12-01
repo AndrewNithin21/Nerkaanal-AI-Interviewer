@@ -232,6 +232,10 @@ __marimo__/
 .env.*
 !.env.example
 
+# Private keys and certificates
+*.pem
+*.key
+
 # Node / pnpm
 node_modules/
 .pnpm-store/

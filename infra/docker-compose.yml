@@ -1,0 +1,55 @@
+# Local development dependencies for Nerkaanal AI.
+# Start with `make infra-up` (or `docker compose -f infra/docker-compose.yml up -d --wait`).
+# The API and web app run on the host for hot reload (`make dev`).
+# Credentials below are for local development only and match `.env.example`.
+name: nerkaanal
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: nerkaanal
+      POSTGRES_PASSWORD: nerkaanal
+      POSTGRES_DB: nerkaanal
+    ports: ["5432:5432"]
+    volumes: [postgres-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nerkaanal -d nerkaanal"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # S3-compatible stand-in for Cloudflare R2. SeaweedFS replaces MinIO, whose images
+  # are no longer published. With no identities configured, any access key is accepted.
+  s3:
+    image: chrislusf/seaweedfs
+    command: server -dir=/data -s3 -s3.port=8333
+    ports: ["9000:8333"]
+    volumes: [s3-data:/data]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:9333/cluster/status >/dev/null"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # LiveKit SFU in dev mode (API key `devkey`, secret `secret`). Used from Phase 4.
+  livekit:
+    image: livekit/livekit-server
+    command: --dev --bind 0.0.0.0
+    ports:
+      - "7880:7880"
+      - "7881:7881"
+      - "7882:7882/udp"
+
+volumes:
+  postgres-data:
+  s3-data:

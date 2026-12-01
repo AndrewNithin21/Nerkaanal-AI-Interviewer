@@ -11,10 +11,10 @@ It adapts to your answers, runs a live coding round, and backs **every score wit
 <!-- TODO(Phase 6): live links + badges -->
 **[▶ Try the live demo](#)** · **[Watch the 90s video](#)** · **[Read the docs](docs/)**
 
-<!-- Badges (enabled in Phase 0/6):
-[![CI](https://github.com/AndrewNithin21/GrayMatter-AI-Interviewer/actions/workflows/ci.yml/badge.svg)](...)
-[![Evals](...)](...) [![Coverage](...)](...) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
--->
+[![CI](https://github.com/AndrewNithin21/Nerkaanal-AI-Interviewer/actions/workflows/ci.yml/badge.svg)](https://github.com/AndrewNithin21/Nerkaanal-AI-Interviewer/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/AndrewNithin21/Nerkaanal-AI-Interviewer/actions/workflows/codeql.yml/badge.svg)](https://github.com/AndrewNithin21/Nerkaanal-AI-Interviewer/actions/workflows/codeql.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+<!-- TODO(Phase 3/6): Evals + coverage badges -->
 
 </div>
 
@@ -106,16 +106,22 @@ See [TECH_STACK.md](docs/TECH_STACK.md) for the reasoning behind each choice.
 
 ## Quickstart
 
-> Available from Phase 0. Final commands may change.
+**Requirements:**
+- [uv](https://docs.astral.sh/uv/)
+- Node ≥ 22 + [pnpm](https://pnpm.io)
+- Docker
+- GNU make (on Windows, run it from Git Bash)
 
 ```bash
-git clone https://github.com/AndrewNithin21/GrayMatter-AI-Interviewer.git nerkaanal
+git clone https://github.com/AndrewNithin21/Nerkaanal-AI-Interviewer.git nerkaanal
 cd nerkaanal
-cp .env.example .env          # add your API keys (or use MOCK_PROVIDERS=true)
-make dev                      # starts postgres, redis, minio, livekit, api, agent, web
-make seed                     # competencies, rubrics, question bank, demo presets
-open http://localhost:3000
+make install                  # Python + JS deps, git hooks
+cp .env.example .env          # add API keys as features land (or MOCK_PROVIDERS=true)
+make dev                      # Postgres, Redis, S3, LiveKit + API (:8000) + web (:3000)
+make check                    # lint, typecheck, tests
 ```
+
+Run `make help` to list every command. `make seed` and `make evals` arrive in Phases 2 and 3.
 
 ## Project documentation
 
