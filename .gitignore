@@ -14,8 +14,8 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
+/lib/
+/lib64/
 parts/
 sdist/
 var/
@@ -221,3 +221,71 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# =============================================================================
+# Nerkaanal AI — monorepo additions (Node / Next.js / tooling)
+# Note: Python template's `lib/` was anchored to `/lib/` above so that
+# `apps/web/lib` (Next.js source) is NOT ignored.
+# =============================================================================
+
+# Environment files (keep the template committed)
+.env.*
+!.env.example
+
+# Node / pnpm
+node_modules/
+.pnpm-store/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Next.js / Vercel
+.next/
+out/
+next-env.d.ts
+.vercel/
+*.tsbuildinfo
+
+# Testing artifacts
+coverage/
+playwright-report/
+test-results/
+blob-report/
+.lighthouseci/
+
+# Turborepo / caches
+.turbo/
+.eslintcache
+
+# Eval run outputs (golden datasets in evals/datasets stay committed)
+evals/reports/*
+!evals/reports/.gitkeep
+
+# Local data volumes (docker-compose)
+infra/.data/
+*.sqlite3-journal
+
+# Recordings / uploads accidentally saved locally
+*.ogg
+*.wav
+*.mp3
+!**/fixtures/**/*.wav
+!**/fixtures/**/*.ogg
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
+# Editors / OS
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
