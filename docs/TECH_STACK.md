@@ -15,7 +15,7 @@
 
 | Technology | Version | Purpose | Why (vs. alternatives) |
 |---|---|---|---|
-| **Next.js** (App Router) | ≥ 15 | Web framework, SSR/ISR landing page, route handlers | Industry standard and Vercel-native. RSC keeps the landing page fast. (vs. Vite SPA: worse SEO and first paint) |
+| **Next.js** (App Router) | 16 | Web framework, SSR/ISR landing page, route handlers | Industry standard and Vercel-native. RSC keeps the landing page fast. (vs. Vite SPA: worse SEO and first paint) |
 | **React** | ≥ 19 | UI | Ecosystem, concurrent features |
 | **TypeScript** (strict) | ≥ 5.6 | Type safety | — |
 | **Tailwind CSS** | ≥ 4 | Styling with design tokens | Fast, consistent, pairs with shadcn |
@@ -95,7 +95,7 @@ Exact model IDs live in config (`LLM_MODEL_*` env vars), never in code.
 | **PostgreSQL 16** (Neon in prod) | Primary datastore | Relational integrity; Neon has a generous free tier and branching for preview environments |
 | **pgvector** + HNSW index | Vector search | One datastore instead of a separate vector DB (ADR-0005) |
 | **Redis** (Upstash in prod) | Job queue, pub/sub between API and agent, rate limits, interview hot state | Serverless free tier |
-| **Cloudflare R2** (S3 API) | Audio recordings, résumés, diagram images, PDFs | Zero egress fees, free tier, S3-compatible (MinIO locally) |
+| **Cloudflare R2** (S3 API) | Audio recordings, résumés, diagram images, PDFs | Zero egress fees, free tier, S3-compatible (SeaweedFS locally; MinIO no longer publishes images) |
 
 ## 6. Code execution
 
@@ -121,7 +121,7 @@ Exact model IDs live in config (`LLM_MODEL_*` env vars), never in code.
 | JS quality | **pnpm** workspaces, ESLint (flat config), Prettier, `tsc --noEmit`, **Vitest** + Testing Library, **Playwright** + `@axe-core/playwright` |
 | LLM evals | Custom harness in `evals/` (pytest-based) + Langfuse datasets; LLM-as-judge with fixed rubrics |
 | Load testing | **k6** (API), plus a LiveKit load-test CLI for voice rooms |
-| Git hygiene | pre-commit, Conventional Commits (commitlint), **release-please**, gitleaks |
+| Git hygiene | pre-commit, Conventional Commits (enforced by the `conventional-pre-commit` hook, so no Node dependency), **release-please**, gitleaks |
 | CI/CD | **GitHub Actions**: lint/type/test, evals, e2e, CodeQL, Dependabot, deploy |
 | Containers | Docker (multi-stage, non-root, distroless/slim), docker-compose for local dev |
 | Task runner | `Makefile` (cross-platform targets; also usable through Git Bash on Windows) |
@@ -153,15 +153,16 @@ Exact model IDs live in config (`LLM_MODEL_*` env vars), never in code.
 - The documented upgrade path is Fly.io or Render's paid tier.
 
 ## 10. Local development
-- `docker compose up` starts:
+- `make infra-up` (docker compose, `infra/docker-compose.yml`) starts:
   - Postgres + pgvector
   - Redis
-  - MinIO (R2 stand-in)
+  - SeaweedFS S3 (R2 stand-in)
   - `livekit-server --dev`
-  - The API, agent and web apps
-  - Optionally Judge0
+  - Judge0 is added in Phase 5 if self-hosted execution is needed
+- The API, worker, agent and web app run **on the host** for fast hot reload. `make dev` starts the infrastructure, then the API and web app. Production Dockerfiles arrive in Phase 6 (T6.2).
 - Requirements:
   - Docker Desktop
-  - Node ≥ 20 with pnpm
-  - Python 3.12 with uv
+  - Node ≥ 22 with pnpm
+  - uv (installs Python 3.12)
+  - GNU make (on Windows: `winget install ezwinports.make`, run from Git Bash)
   - API keys for the LLM, Deepgram and TTS. **Mock adapters** let you run everything offline with fake STT, LLM and TTS for tests and UI work.

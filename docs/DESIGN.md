@@ -61,7 +61,7 @@ The palette is **Ink & Turmeric**: deep indigo-ink neutrals with a warm turmeric
 | `--muted-foreground` | `#5B5F6E` | `#9599A8` | Secondary text |
 | `--primary` (Ink) | `#2B2F8F` | `#8B90F7` | Primary actions, links, focus |
 | `--primary-foreground` | `#FFFFFF` | `#0B0D14` | Text on primary |
-| `--accent` (Turmeric) | `#E0A100` | `#F5B82E` | Highlights, evidence markers, the "speaking" state |
+| `--turmeric` | `#E0A100` | `#F5B82E` | Brand accent: highlights, evidence markers, the "speaking" state. Named `--turmeric` because shadcn/ui reserves `--accent` for subtle hover backgrounds (mapped to `--surface-2`). |
 | `--success` | `#1F8A55` | `#3FCF8E` | Tests passed, strong signal |
 | `--warning` | `#B76E00` | `#F0A63A` | Hints used, partial signal |
 | `--danger` | `#C2362F` | `#F2685F` | Failures, destructive actions |
@@ -201,8 +201,8 @@ The voice orb is the emotional center of the product. Each state has a distinct 
 | `connecting` | Slow pulse, dotted ring | muted | "Connecting to your interviewer" |
 | `listening` | Orb breathes with the candidate's mic amplitude | primary | "Listening" |
 | `thinking` | Three orbiting dots (≤ 2 s typical) | primary/60% | "Interviewer is thinking" |
-| `speaking` | Waveform ripple driven by TTS audio | accent (turmeric) | Captions stream; the state itself isn't announced |
-| `interrupted` | Quick contract animation (150 ms) → listening | accent → primary | — |
+| `speaking` | Waveform ripple driven by TTS audio | turmeric | Captions stream; the state itself isn't announced |
+| `interrupted` | Quick contract animation (150 ms) → listening | turmeric → primary | — |
 | `paused` ("Need a moment") | Static ring with a timer | muted | "Paused. Take your time." |
 | `reconnecting` | Dashed spinning ring + banner | warning | "Reconnecting, your progress is saved" |
 | `ended` | Orb settles to a dot | success | "Interview complete. Generating your report." |
