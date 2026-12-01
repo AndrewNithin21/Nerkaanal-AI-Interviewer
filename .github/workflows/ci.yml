@@ -15,8 +15,9 @@ concurrency:
 jobs:
   changes:
     runs-on: ubuntu-latest
-    permissions:
-      pull-requests: read
+    permissions: # job-level permissions replace the workflow default, so repeat contents
+      contents: read
+      pull-requests: read # paths-filter lists the PR's changed files
     outputs:
       python: ${{ steps.filter.outputs.python }}
       web: ${{ steps.filter.outputs.web }}
@@ -84,6 +85,9 @@ jobs:
 
   secrets:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read # gitleaks-action lists the PR's commits
     steps:
       - uses: actions/checkout@v4
         with:
