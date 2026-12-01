@@ -39,7 +39,7 @@
 - [ ] API change → `API_DOCUMENTATION.md` + OpenAPI + regenerated TS client (CI checks for drift).
 - [ ] Schema change → Alembic migration (upgrade/downgrade tested) + `DATABASE_SCHEMA.md`.
 - [ ] Significant decision → a new ADR.
-- [ ] `CHANGELOG.md` is updated automatically by release-please through the Conventional Commit message.
+- [ ] The PR title is a Conventional Commit (it becomes the squash-merge commit message).
 
 ### 1.4 Operability
 - [ ] New external calls are traced (OTel span) and LLM calls are metered (`llm_calls` + Langfuse).
