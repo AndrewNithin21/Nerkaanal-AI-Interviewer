@@ -121,7 +121,7 @@ Exact model IDs live in config (`LLM_MODEL_*` env vars), never in code.
 | JS quality | **pnpm** workspaces, ESLint (flat config), Prettier, `tsc --noEmit`, **Vitest** + Testing Library, **Playwright** + `@axe-core/playwright` |
 | LLM evals | Custom harness in `evals/` (pytest-based) + Langfuse datasets; LLM-as-judge with fixed rubrics |
 | Load testing | **k6** (API), plus a LiveKit load-test CLI for voice rooms |
-| Git hygiene | pre-commit, Conventional Commits (enforced by the `conventional-pre-commit` hook, so no Node dependency), **release-please**, gitleaks |
+| Git hygiene | pre-commit, Conventional Commits (enforced by the `conventional-pre-commit` hook, so no Node dependency), gitleaks. No release automation: milestones are tagged by hand. |
 | CI/CD | **GitHub Actions**: lint/type/test, evals, e2e, CodeQL, Dependabot, deploy |
 | Containers | Docker (multi-stage, non-root, distroless/slim), docker-compose for local dev |
 | Task runner | `Makefile` (cross-platform targets; also usable through Git Bash on Windows) |

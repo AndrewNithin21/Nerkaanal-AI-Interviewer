@@ -36,7 +36,7 @@ fix(api): return 409 when starting a finished interview
 docs: clarify retention policy
 ```
 
-Releases and `CHANGELOG.md` are generated from these messages by release-please.
+PR titles become the squash-merge commit message, so they follow the same format.
 
 ## Code style
 

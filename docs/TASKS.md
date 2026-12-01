@@ -53,7 +53,7 @@
 - [x] T0.6 docker-compose with Postgres+pgvector, Redis, S3 (SeaweedFS; MinIO images are no longer published) and `livekit-server --dev`. Add health checks. — 0.5 d
 - [x] T0.7 FastAPI skeleton: settings, structlog, `/healthz` `/readyz`, problem+json error handler, request-ID middleware — 0.5 d
 - [x] T0.8 Next.js skeleton with design tokens (DESIGN §3), fonts, shadcn/ui init, light/dark theme, and a placeholder landing page — 0.5 d
-- [x] T0.9 GitHub Actions `ci.yml` with path filters: lint, typecheck and test for Python and JS. Add CodeQL, Dependabot and release-please. — 0.5 d · AC NFR-SEC-02
+- [x] T0.9 GitHub Actions `ci.yml` with path filters: lint, typecheck and test for Python and JS. Add CodeQL and Dependabot. (release-please was added, then removed: the project is too small for release PRs.) — 0.5 d · AC NFR-SEC-02
 - [x] T0.10 Community files: LICENSE (MIT), CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, issue/PR templates (the PR template asks for AC IDs), CODEOWNERS — 0.25 d
 
 **Exit:** `make dev` starts everything locally and CI is green on `main`.
