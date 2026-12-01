@@ -293,3 +293,6 @@ infra/.data/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Claude Code project memory (local only, not published)
+CLAUDE.md
