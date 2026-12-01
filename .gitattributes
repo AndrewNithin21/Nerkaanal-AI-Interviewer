@@ -1,0 +1,37 @@
+# Normalize line endings: LF in the repo and in working trees on every OS.
+# Overrides the local `core.autocrlf=true` so shell scripts, Dockerfiles and
+# Python/TS sources stay LF on Windows checkouts.
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+*.ps1   text eol=crlf
+
+# Binary assets: no diff, no normalization
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.ico   binary
+*.pdf   binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+*.wav   binary
+*.ogg   binary
+*.mp3   binary
+*.mp4   binary
+*.webm  binary
+*.zip   binary
+*.gz    binary
+
+# Lockfiles and generated code: collapse in diffs, exclude from GitHub language stats
+pnpm-lock.yaml                         -diff linguist-generated=true
+uv.lock                                -diff linguist-generated=true
+apps/web/lib/api/schema.d.ts           linguist-generated=true
+
+# Docs count as documentation, not code, in GitHub language stats
+docs/**                                linguist-documentation=true
