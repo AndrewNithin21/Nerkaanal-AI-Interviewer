@@ -13,10 +13,21 @@ updates:
     groups:
       web-minor-patch:
         update-types: [minor, patch]
+    ignore:
+      # @types/node tracks the Node runtime major (.nvmrc); bump it together with the runtime.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # typescript-eslint does not support TypeScript 7 yet; revisit when it does.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
+    groups:
+      # init and analyze must always be on the same version.
+      codeql-action:
+        patterns: ["github/codeql-action*"]
 
   - package-ecosystem: docker-compose
     directory: /infra
