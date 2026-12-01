@@ -65,6 +65,11 @@ The owner requires these skills **throughout the project**.
 - **Branches:** from Phase 0 on, work on `phase-<n>/<slug>` or `feat/<slug>` branches and merge to `main` through a PR, using the PR template with AC IDs. Docs-only fixes may go straight to `main` if the owner asks.
 - Never force-push to `main`. Never skip hooks (`--no-verify`). Never commit secrets (`.env` is ignored; only `.env.example` is tracked).
 - **Line endings:** LF everywhere, enforced by `.gitattributes`. Only `.ps1`, `.bat` and `.cmd` use CRLF.
+- **Repo settings (applied with `gh api`, 2026-12-02):**
+  - Squash merge only, with the PR title as the commit title (so PR titles must be Conventional Commits). Head branches are deleted after merge. Wiki and Projects are off.
+  - Actions: only GitHub-owned actions plus an allow-list (setup-uv, pnpm/action-setup, paths-filter, gitleaks-action, release-please-action). **Full commit SHA pinning is required**: write `uses: owner/action@<sha> # vN`. A new third-party action must be added to the allow-list first.
+  - `GITHUB_TOKEN` defaults to read-only. Each job declares its own permissions, and a job-level block replaces the workflow default, so always repeat `contents: read`.
+  - After going public: secret scanning with push protection, Dependabot alerts and security updates, private vulnerability reporting, fork-PR approval, immutable releases, and the rulesets `main` (PR + linear history + required checks + CodeQL high-or-higher; admin may bypass only via a PR) and `release tags` (no update or delete).
 
 ## 6. Commands
 Run `make help` for the list. **On Windows, run make from Git Bash.** make was installed with `winget install ezwinports.make`; open a new shell so it is on PATH.
@@ -141,8 +146,16 @@ docs/           specs, ADRs (MkDocs site in Phase 9)
 | 2026-12-02 | No Claude co-author or AI attribution in commits or PRs. The repo was renamed to `Nerkaanal-AI-Interviewer`. |
 | 2026-12-02 | Required skills: caveman, karpathy-guidelines, ponytail, tdd, the founder pack and i-have-adhd (see §3). CLAUDE.md is the running project memory. |
 | 2026-12-02 | The founder pack is a complete set; Claude uses any of it whenever it judges it necessary. |
+| 2026-12-02 | Commits keep the owner's real email (no history rewrite). No signed-commit requirement. Repo settings are applied by Claude through `gh`. Harden settings before the repo goes public. |
 
 ## 10. Work log (append newest at the top; keep each entry ≤ 6 lines)
+
+### 2026-12-02 — PR #1 CI fixes + repo hardening
+- CI fixes on PR #1:
+  - `changes` and `secrets` lacked `contents: read` / `pull-requests: read` (the repo is private, and job permissions replace the default), so I added both.
+  - CodeQL needs `actions: read` plus code scanning, which is free only for public repos.
+- Pinned every action to a commit SHA. Applied the merge settings and Actions restrictions through `gh`.
+- Owner decisions: keep the commit email as is, skip signed commits, and apply settings through `gh`. The post-public script is ready (security features + rulesets).
 
 ### 2026-12-02 — Phase 0: foundations (branch `phase-0/foundations`)
 - Built the monorepo: a uv workspace (`packages/core`, `apps/api`, `apps/agent`) and a pnpm workspace (`apps/web`, Next 16 + Tailwind 4 + shadcn `base-nova`). Ink & Turmeric tokens are in `globals.css`, and DESIGN.md's brand token was renamed `--turmeric`.
