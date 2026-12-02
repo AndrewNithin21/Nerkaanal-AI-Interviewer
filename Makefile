@@ -2,10 +2,10 @@
 # Requires: uv, pnpm, Docker. On Windows, run from Git Bash (recipes use POSIX sh).
 
 COMPOSE := docker compose -f infra/docker-compose.yml
-PY_SRC  := packages/core/src apps/api/src apps/agent/src apps/api/tests
+PY_SRC  := packages/core/src apps/api/src apps/agent/src packages/core/tests apps/api/tests
 
 .DEFAULT_GOAL := help
-.PHONY: help install infra-up infra-down api web dev test lint typecheck format check
+.PHONY: help install infra-up infra-down migrate gen-client api web dev test lint typecheck format check
 
 help: ## List available commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -21,17 +21,24 @@ infra-up: ## Start Postgres, Redis, SeaweedFS (S3) and LiveKit (waits for health
 infra-down: ## Stop local infrastructure (data volumes are kept)
 	$(COMPOSE) down
 
+migrate: ## Apply database migrations
+	uv run alembic -c apps/api/alembic.ini upgrade head
+
+gen-client: ## Regenerate openapi.json and the typed web client
+	uv run python -m nerkaanal_api.openapi
+	pnpm --filter web gen-client
+
 api: ## Run the API with hot reload on :8000
 	uv run uvicorn nerkaanal_api.main:create_app --factory --reload --port 8000
 
 web: ## Run the web app on :3000
 	pnpm --filter web dev
 
-dev: infra-up ## Start infrastructure, then the API and web app together
+dev: infra-up migrate ## Start infrastructure, migrate, then the API and web app together
 	$(MAKE) -j2 api web
 
-test: ## Run all tests (pytest + Vitest)
-	uv run pytest --cov=nerkaanal_api --cov-report=term-missing
+test: ## Run all tests (pytest + Vitest). Needs Docker for Postgres and Redis
+	uv run pytest --cov=nerkaanal_core --cov=nerkaanal_api --cov-report=term-missing
 	pnpm --filter web test
 
 lint: ## Lint and check formatting (Ruff, ESLint, Prettier)

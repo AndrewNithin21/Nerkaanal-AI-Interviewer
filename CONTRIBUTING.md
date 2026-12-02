@@ -7,7 +7,7 @@ Thanks for your interest! Nerkaanal is a portfolio project, but issues and pull 
 **Requirements:**
 - [uv](https://docs.astral.sh/uv/) (it installs Python 3.12 for you)
 - Node ≥ 22 with [pnpm](https://pnpm.io)
-- Docker
+- Docker (also needed by the tests: they start Postgres and Redis containers)
 - GNU make
 
 On Windows, run `make` from Git Bash.
@@ -15,8 +15,9 @@ On Windows, run `make` from Git Bash.
 ```bash
 make install     # Python + JS deps and git hooks
 cp .env.example .env
-make dev         # local infrastructure + API (:8000) + web (:3000)
+make dev         # local infrastructure + migrations + API (:8000) + web (:3000)
 make check       # lint, typecheck and tests: run before every PR
+make gen-client  # after changing the API: refresh openapi.json and the typed web client
 ```
 
 ## How we work

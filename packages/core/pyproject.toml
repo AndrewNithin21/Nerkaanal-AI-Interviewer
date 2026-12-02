@@ -3,7 +3,15 @@ name = "nerkaanal-core"
 version = "0.0.0"
 description = "Nerkaanal AI domain core: interview engine, evaluator, LLM gateway, RAG, prompts"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "jinja2>=3.1.6",
+    "langfuse>=5.3.0",
+    "langgraph>=1.2.25",
+    "litellm>=1.112.0",
+    "pydantic>=2",
+    "pyyaml>=6.0.4",
+    "uuid-utils>=0.20.0",
+]
 
 [build-system]
 requires = ["hatchling"]

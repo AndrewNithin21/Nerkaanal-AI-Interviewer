@@ -108,6 +108,15 @@ Responses include `RateLimit-Limit`, `RateLimit-Remaining` and `RateLimit-Reset`
 
 ---
 
+**Implemented so far (Phase 1, text mode):** `POST /v1/interviews`, `GET /v1/interviews/{id}`, `/consent`, `/start`, `/messages`, `/end` and `/transcript`, plus the health checks. The rest of this document is the design for later phases. Until authentication ships (T2.1, T2.2):
+- The `/v1/interviews` routes exist only when `APP_ENV` is `local` or `test`.
+- `POST /interviews` accepts only `mode: practice`, `role_family: ai_engineer`, `type: mixed`, `language: en`, `voice_enabled: false` and a duration of 5, 15, 30 or 45 minutes. It attaches a fixed plan and returns `status: ready`.
+- `/start` returns `livekit: null` (text mode) and both `features` as `false`.
+- `Interview` includes `time_left_s`: the seconds left while live (negative once the time is up), otherwise `null`. Clients use it instead of their own clock.
+- Not implemented yet: `Idempotency-Key` (T6.9), rate limits (T6.4), `brain.updated` (T7.1) and `/resume` (Phase 4). `/end` is idempotent by itself, and an interrupted text interview continues by sending the next message.
+
+---
+
 ## 3. Key endpoint specifications
 
 ### 3.1 `POST /v1/demo/sessions`: start a guest demo
@@ -215,7 +224,7 @@ event: token
 data: {"delta":"how would you build that golden set?"}
 
 event: turn.completed
-data: {"turn_id":"...","seq":15,"action":"follow_up_probe","stage":"technical"}
+data: {"turn_id":"...","seq":15,"action":"follow_up_probe","stage":"technical","interrupted":false}
 
 event: brain.updated
 data: { ...BrainPayload... }
@@ -223,7 +232,10 @@ data: { ...BrainPayload... }
 event: done
 data: {}
 ```
-Error events: `event: error` with a problem+json payload, then the stream closes.
+- `text` is trimmed and must be 1–4000 characters.
+- `interrupted` is `true` when the reply was cut off and only part of it was saved.
+- **Error events:** `event: error` with a problem+json payload, then the stream closes. If every model fails, the code is `UPSTREAM_ERROR` (502); sending the same text again retries.
+- **Errors before streaming** are ordinary responses: `404 NOT_FOUND`, and `409 INVALID_STATE` when the interview isn't live or a reply is still streaming.
 
 ### 3.6 `POST /v1/interviews/{id}/code/run` and `/code/submit`
 **Request**

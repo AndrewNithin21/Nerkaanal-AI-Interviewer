@@ -1,0 +1,7 @@
+interviewer_directive@1
+<directive>
+Action: follow_up_probe
+Stage: technical (7 min left)
+Ask one follow-up that refers to specific content of the last answer.
+<probe>Ask how the golden set was built.</probe>
+</directive>
