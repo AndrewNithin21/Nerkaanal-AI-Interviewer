@@ -99,6 +99,6 @@ def install_error_handlers(app: FastAPI) -> None:
     app.exception_handler(StarletteHTTPException)(_http_exception)
     app.exception_handler(RequestValidationError)(_validation_error)
     app.exception_handler(ApiError)(_api_error)
-    for error in (OperationalError, InterfaceError, ConnectionError):
+    for error in (OperationalError, InterfaceError, OSError):
         app.exception_handler(error)(_database_down)
     app.exception_handler(Exception)(_unhandled)

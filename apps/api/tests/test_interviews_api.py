@@ -307,6 +307,20 @@ def test_the_api_is_503_when_postgres_is_down(settings: Settings) -> None:
     assert_problem(response, 503, "SERVICE_UNAVAILABLE")
 
 
+def test_the_api_is_503_when_every_postgres_address_refuses(
+    settings: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    async def refuse(*_args: Any, **_kwargs: Any) -> None:
+        # asyncio raises a bare OSError when a host's IPv6 and IPv4 attempts both fail.
+        raise OSError("Multiple exceptions: [Errno 111] ('::1', 5432), ('127.0.0.1', 5432)")
+
+    monkeypatch.setattr("asyncpg.connect", refuse)
+    with TestClient(create_app(settings), raise_server_exceptions=False) as http:
+        response = http.get(f"/v1/interviews/{uuid4()}")
+
+    assert_problem(response, 503, "SERVICE_UNAVAILABLE")
+
+
 def test_openapi_file_is_up_to_date(settings: Settings) -> None:
     """The web client is generated from this file. Refresh it with `make gen-client`."""
     from nerkaanal_api.openapi import OPENAPI_PATH, openapi_json
