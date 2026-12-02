@@ -29,6 +29,8 @@ dev = [
     "pytest-cov",
     "httpx",
     "pre-commit",
+    "testcontainers[postgres,redis]>=4.15.0",
+    "types-pyyaml>=6.0.12.20261122",
 ]
 
 # ---------------------------------------------------------------- ruff
@@ -50,7 +52,7 @@ ignore = []
 strict = true
 python_version = "3.12"
 plugins = ["pydantic.mypy"]
-mypy_path = ["packages/core/src", "apps/api/src", "apps/agent/src"]
+mypy_path = ["packages/core/src", "packages/core/tests", "apps/api/tests", "apps/api/src", "apps/agent/src"]
 explicit_package_bases = true
 
 [[tool.mypy.overrides]]
@@ -67,3 +69,4 @@ filterwarnings = [
 ]
 testpaths = ["packages/core/tests", "apps/api/tests", "apps/agent/tests"]
 addopts = "-ra --strict-markers"
+pythonpath = ["packages/core/tests", "apps/api/tests"]

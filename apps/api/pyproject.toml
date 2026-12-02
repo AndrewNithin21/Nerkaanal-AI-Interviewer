@@ -12,6 +12,9 @@ dependencies = [
     "structlog",
     "asyncpg",
     "redis>=5",
+    "sqlalchemy[asyncio]>=2",
+    "alembic>=1.20.1",
+    "sse-starlette>=3.7.1",
 ]
 
 [build-system]

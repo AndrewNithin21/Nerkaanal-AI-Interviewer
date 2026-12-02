@@ -146,6 +146,8 @@ flowchart TB
   - Redis is the hot store (TTL 24 h).
   - Postgres is the durable store (`interviews.state_snapshot`).
   - Either transport can resume from the checkpoint (NFR-REL-02, EF-02).
+  - Every checkpoint bumps `InterviewState.version`, and a write from an older version is rejected. Postgres decides; a Redis copy with another version is ignored, so Redis can be down without stopping interviews.
+- **One reply at a time:** accepting a message takes a 60 s lease (`reply_pending_until`). A second message during the reply is rejected, and a crashed reply unblocks itself when the lease ends. Sending the same text again after a failed reply retries it instead of adding a turn.
 
 ### 5.2 Interview state machine (LangGraph)
 
@@ -174,23 +176,35 @@ Within each content stage, the router picks the **next action** each turn:
 | `hint` (coding) | Stuck detector fired (silence or no code progress) |
 | `acknowledge_and_transition` | Stage coverage met or stage time used up |
 | `redirect` | Off-topic or injection attempt (guardrails) |
+| `answer` | The candidate asked something during `candidate_questions` |
 | `close` | Total time ≥ budget, or wrap-up complete |
+
+**Timing rules:**
+- A covered stage may end only after 80% of its planned minutes. `intro` and `candidate_questions` are exempt: they end when the introduction is given or there are no more questions.
+- When only the wrap-up's minutes are left, the router goes straight to `wrap_up`.
+
+**Fixed wording:** the opening and closing are rendered from templates without an LLM call. Replies pass through a sentence buffer that drops any sentence on a banned topic (FR-AGENT-06); if that leaves the reply without a question, a template asks the planned one.
 
 **`InterviewState` (abridged):**
 ```python
 class InterviewState(BaseModel):
+    version: int                        # optimistic concurrency, bumped by every checkpoint
     interview_id: UUID
     plan: InterviewPlan                 # stages, minutes, competencies, seed questions
     stage: Stage
     stage_started_at: datetime
-    turns: list[TurnRef]                # ids + short summaries (full text in DB)
+    turns: list[Turn]                   # full text; prompts use only the last 12
     coverage: dict[CompetencyId, SignalLevel]   # none | weak | sufficient
     difficulty: float                   # 0..1, adaptive
     asked_question_ids: list[UUID]
     pending_probe: ProbeHint | None     # produced by turn analyzer for the NEXT turn
+    probes_on_question: int             # at most 2 probes per question
+    analyzed_seqs: list[int]            # candidate turns whose analysis has been applied
     hints_given: int
     code_context: CodeContext | None    # latest snapshot summary + run results
     flags: list[GuardrailFlag]
+    reply_pending_until: datetime | None
+    end_reason: EndReason | None
 ```
 
 ### 5.3 The latency trick: think in the background
@@ -211,12 +225,12 @@ sequenceDiagram
     A-->>C: audio
     E-)T: fire-and-forget analyze(turn)
     T->>T: extract signals, update coverage, propose next probe, adjust difficulty
-    T-->>E: writes state.pending_probe / coverage before the next turn
+    T-->>E: saves the analysis on the turn; applied to the state at the next turn
 ```
 
 - **Critical path:** a deterministic router plus **one** streaming LLM call.
 - **Off the critical path:** turn analysis (a structured-output call) runs while the AI is *speaking*. It typically finishes before the candidate's next answer.
-- If analysis isn't ready in time, the router falls back to the previous analysis. The interview never blocks on it.
+- If analysis isn't ready in time, the router falls back to the previous analysis. The interview never blocks on it. A late analysis still counts toward coverage and difficulty, but its probe is dropped as stale.
 - **Brain panel:** the turn analyzer's output is published to the client over the LiveKit data channel.
 
 ### 5.4 Voice latency budget

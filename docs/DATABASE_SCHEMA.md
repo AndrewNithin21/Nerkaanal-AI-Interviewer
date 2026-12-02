@@ -177,7 +177,7 @@ CHECK: exactly one of `owner_user_id` / `guest_session_id` is set.
 | mode | interview_mode | NOT NULL |
 | preset | TEXT | NULL; `ai_engineer` / `data_engineer` / `ml_engineer` for demo |
 | config | JSONB | NOT NULL; `{type, role_family, seniority, duration_min, persona, language, voice_enabled}` |
-| plan | JSONB | NULL until planned; `{stages:[{stage, minutes, competencies[], seed_question_ids[]}], plan_version}` |
+| plan | JSONB | NULL until planned; `{role_title, plan_version, stages:[{stage, minutes, competencies[], seed_questions:[{id, competency, text, difficulty}]}]}`. The public API leaves out the seed questions. |
 | status | interview_status | NOT NULL DEFAULT `draft` |
 | current_stage | stage | NULL |
 | state_snapshot | JSONB | Latest `InterviewState` checkpoint (durable copy) |
@@ -189,6 +189,8 @@ CHECK: exactly one of `owner_user_id` / `guest_session_id` is set.
 | end_reason | TEXT | `completed/time_up/user_ended/budget/disconnected/error` |
 | cost_usd | NUMERIC(12,6) | Running total, rolled up from llm_calls + speech usage |
 | created_at, updated_at, deleted_at | | |
+
+Not created yet: `candidate_id`, `job_profile_id` and `resume_id` (and `turns.question_id`'s foreign key) arrive with the tables they point to.
 
 Indexes: `ix_interviews_owner_user_id_created_at DESC`, `ix_interviews_status` (partial, `WHERE status IN ('live','evaluating')`), `ix_interviews_candidate_id`.
 CHECK: exactly one of `owner_user_id` / `guest_session_id` is set.
@@ -213,7 +215,7 @@ CHECK: exactly one of `owner_user_id` / `guest_session_id` is set.
 
 UNIQUE `(interview_id, seq)`. Indexes: `ix_turns_interview_id_seq`, GIN on `competency_tags`, trigram index on `text` for transcript search (R2).
 
-**`latency_samples`**: `id`, `interview_id FK`, `turn_id FK NULL`, `eot_ms`, `stt_ms`, `llm_ttft_ms`, `tts_ttfa_ms`, `total_ms`, `model TEXT`, `fallback_used BOOL`, `created_at`. Index `(interview_id)`.
+**`latency_samples`**: `id`, `interview_id FK NULL`, `turn_id FK NULL` (both ON DELETE SET NULL, like `llm_calls`, because they are kept longer than interviews), `eot_ms`, `stt_ms`, `llm_ttft_ms`, `tts_ttfa_ms`, `total_ms`, `model TEXT`, `fallback_used BOOL`, `created_at`. Index `(interview_id)`.
 
 **`integrity_events`** (R2): `id`, `interview_id FK`, `type integrity_event_type`, `offset_ms INT`, `payload JSONB`, `created_at`.
 
@@ -334,7 +336,7 @@ UNIQUE `(interview_id, competency_id, run_id)`.
 | Column | Type | Notes |
 |---|---|---|
 | id | UUID | PK |
-| interview_id | UUID | FK NULL (some calls, such as embeddings, aren't tied to an interview) |
+| interview_id | UUID | FK NULL, ON DELETE SET NULL (some calls, such as embeddings, aren't tied to an interview; cost history outlives interviews) |
 | task | llm_task | |
 | provider, model | TEXT | |
 | prompt_name, prompt_version | TEXT | |

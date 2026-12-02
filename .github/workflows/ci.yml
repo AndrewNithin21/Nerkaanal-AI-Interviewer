@@ -38,6 +38,7 @@ jobs:
               - ".github/workflows/ci.yml"
             web:
               - "apps/web/**"
+              - "apps/api/openapi.json"
               - "package.json"
               - "pnpm-lock.yaml"
               - "pnpm-workspace.yaml"
@@ -58,9 +59,9 @@ jobs:
           uv run ruff check .
           uv run ruff format --check .
       - name: Mypy (strict)
-        run: uv run mypy packages/core/src apps/api/src apps/agent/src apps/api/tests
+        run: uv run mypy packages/core/src apps/api/src apps/agent/src packages/core/tests apps/api/tests
       - name: Pytest
-        run: uv run pytest --cov=nerkaanal_api --cov-report=term-missing
+        run: uv run pytest --cov=nerkaanal_core --cov=nerkaanal_api --cov-report=term-missing
 
   web:
     needs: changes
@@ -77,6 +78,8 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: The generated API client is up to date
+        run: pnpm gen-client && git diff --exit-code lib/api
       - run: pnpm lint
       - run: pnpm format:check
       - run: pnpm typecheck

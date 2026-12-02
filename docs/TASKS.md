@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Status | Living document — updated in every PR that completes a task |
-| Last updated | 2026-12-01 |
+| Last updated | 2026-12-02 |
 | Related | [PRD](PRD.md) · [ACCEPTANCE_CRITERIA](ACCEPTANCE_CRITERIA.md) · [ROADMAP](../ROADMAP.md) |
 
 **Format:** `- [ ] T<phase>.<n> Task — est · deps · ACs`
@@ -60,25 +60,28 @@
 
 ## Phase 1 — Text-mode interviewer core (7 d)
 **Epic: core-domain**
-- [ ] T1.1 `nerkaanal_core.domain` Pydantic models and enums. `ports/` interfaces: LLM, Embeddings, Store, EventBus, Clock, CodeRunner. — 0.5 d
-- [ ] T1.2 SQLAlchemy models + the first Alembic migration for users, guest_sessions, interviews, turns, llm_calls and latency_samples. — 0.75 d · AC NFR-MAINT-04 (migration test)
+- [x] T1.1 `nerkaanal_core.domain` Pydantic models and enums. `ports/` interfaces: LLM, Embeddings, Store, EventBus, Clock, CodeRunner. — 0.5 d
+- [x] T1.2 SQLAlchemy models + the first Alembic migration for users, guest_sessions, interviews, turns, llm_calls and latency_samples. — 0.75 d · AC NFR-MAINT-04 (migration test)
 
 **Epic: llm-gateway**
-- [ ] T1.3 `LLMGateway` (LiteLLM): `stream()`, `structured()`, task routing from config, timeouts, fallback chain, circuit breaker — 1 d · AC NFR-REL-01
-- [ ] T1.4 Metering to `llm_calls` + the Langfuse integration + a PII redaction filter — 0.5 d · AC NFR-COST-03, NFR-RAI-05
-- [ ] T1.5 Prompt registry: Jinja templates with YAML metadata (name, version), a loader, and snapshot tests — 0.5 d · AC NFR-MAINT-03
-- [ ] T1.6 `FakeLLM` adapter for deterministic tests — 0.25 d
+- [x] T1.3 `LLMGateway` (LiteLLM): `stream()`, `structured()`, task routing from config, timeouts, fallback chain, circuit breaker — 1 d · AC NFR-REL-01
+- [x] T1.4 Metering to `llm_calls` + the Langfuse integration + a PII redaction filter — 0.5 d · AC NFR-COST-03, NFR-RAI-05
+- [x] T1.5 Prompt registry: Jinja templates with YAML metadata (name, version), a loader, and snapshot tests — 0.5 d · AC NFR-MAINT-03
+- [x] T1.6 `FakeLLM` adapter for deterministic tests — 0.25 d
 
 **Epic: interview-engine**
-- [ ] T1.7 `InterviewState` + LangGraph stage graph + deterministic router (all actions) — 1.5 d · AC FR-AGENT-01.1, FR-AGENT-04.1
-- [ ] T1.8 Timekeeper (stage and total budgets, graceful close) — 0.5 d · AC FR-AGENT-04.1
-- [ ] T1.9 Turn analyzer (async structured call → coverage, probe, difficulty) — 1 d · AC FR-AGENT-02/03/05
-- [ ] T1.10 Guardrails: input delimiting, injection classifier, banned-topic filter — 0.5 d · AC FR-AGENT-06.*
-- [ ] T1.11 State checkpointing: Redis hot store + Postgres snapshot; resume — 0.5 d · AC NFR-REL-02
+- [x] T1.7 `InterviewState` + LangGraph stage graph + deterministic router (all actions) — 1.5 d · AC FR-AGENT-01.1, FR-AGENT-04.1
+- [x] T1.8 Timekeeper (stage and total budgets, graceful close) — 0.5 d · AC FR-AGENT-04.1
+- [x] T1.9 Turn analyzer (async structured call → coverage, probe, difficulty) — 1 d · AC FR-AGENT-02/03/05
+- [x] T1.10 Guardrails: input delimiting, injection classifier, banned-topic filter — 0.5 d · AC FR-AGENT-06.*
+- [x] T1.11 State checkpointing: Redis hot store + Postgres snapshot; resume — 0.5 d · AC NFR-REL-02
 
 **Epic: text-mode-ui**
-- [ ] T1.12 API: create interview (fixed hardcoded plan for now), `/start` (text), `/messages` SSE, `/end`, `/transcript` — 1 d · AC FR-VOICE-06.1
-- [ ] T1.13 Web: minimal interview room in text mode (stage bar, streaming transcript, end button) — 1 d
+- [x] T1.12 API: create interview (fixed hardcoded plan for now), `/start` (text), `/messages` SSE, `/end`, `/transcript` — 1 d · AC FR-VOICE-06.1
+- [x] T1.13 Web: minimal interview room in text mode (stage bar, streaming transcript, end button) — 1 d
+
+**Epic: real-model-check**
+- [ ] T1.14 Real-model smoke test of `turn` and `analyze` through LiteLLM: one full text interview with a real key, checking structured output, reply quality and time to first token. Needs the owner's API key and a small spend; do it before Phase 2. — 0.25 d
 
 **Exit:** a full text interview runs locally end to end, with unit tests covering every graph transition.
 
@@ -97,6 +100,7 @@
 - [ ] T2.7 JD → competency matrix extraction endpoint — 0.5 d · AC FR-SETUP-02.*
 - [ ] T2.8 Planner job (matrix + résumé → plan) and frozen plans for the 3 demo presets — 0.75 d · AC FR-SETUP-04.*, FR-ACC-01.2
 - [ ] T2.9 Web: 4-step setup wizard, consent screen, plan preview; landing "Try a demo" preset picker — 1 d · AC FR-SETUP-01/07
+- [ ] T2.10 Playwright + `@axe-core/playwright` in CI: end-to-end tests for the text interview and the setup flow, with no serious or critical axe violations, plus a manual keyboard and screen-reader pass recorded in the PR. — 0.75 d · T2.9 · AC FR-VOICE-06.1 (text interview without coding), NFR-A11Y-01 (pages built so far)
 
 **Exit:** a signed-in user gets a personalized interview, and a guest can start a preset demo in text mode.
 
@@ -155,6 +159,8 @@
 - [ ] T6.5 OTel tracing end to end + Grafana dashboards + alerts; Sentry releases — 0.75 d · AC NFR-OBS-*
 - [ ] T6.6 Security headers, CORS, authz test matrix, retention purge jobs, account deletion and export — 0.5 d · AC NFR-SEC-*, FR-ACC-05.*, NFR-RAI-01
 - [ ] T6.7 Admin dashboard (cost, latency, errors, budget) — 0.25 d · AC FR-ACC-06.1
+- [ ] T6.8 Fail-safe deploy settings: `APP_ENV` must be set explicitly (no `local` default in deployed images), and `MOCK_PROVIDERS=true` is refused outside local/test. — 0.25 d · T6.2
+- [ ] T6.9 `Idempotency-Key` on `POST /interviews`, `/start`, `/code/run`, `/code/submit` and `/end` (API_DOCUMENTATION §1 conventions) — 0.5 d
 
 **Exit = R1 release:** public URL live, all R1 Must ACs pass, tag `v1.0.0`.
 

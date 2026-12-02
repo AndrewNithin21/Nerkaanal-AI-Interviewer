@@ -1,0 +1,2 @@
+opening@1
+Hi, and welcome. I'm your AI interviewer for the AI Engineer role, and we have about 30 minutes together. Take your time, and ask me to rephrase anything that isn't clear. To start, could you tell me a little about yourself and the work you've been doing recently?

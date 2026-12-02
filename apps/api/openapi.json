@@ -1,0 +1,874 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Nerkaanal AI API",
+    "version": "0.0.0"
+  },
+  "paths": {
+    "/healthz": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Healthz",
+        "operationId": "healthz_healthz_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Healthz Healthz Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/readyz": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Readyz",
+        "operationId": "readyz_readyz_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/interviews": {
+      "post": {
+        "tags": [
+          "interviews"
+        ],
+        "summary": "Create",
+        "operationId": "create_v1_interviews_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateInterviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterviewOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/interviews/{interview_id}": {
+      "get": {
+        "tags": [
+          "interviews"
+        ],
+        "summary": "Read",
+        "operationId": "read_v1_interviews__interview_id__get",
+        "parameters": [
+          {
+            "name": "interview_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Interview Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterviewOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/interviews/{interview_id}/consent": {
+      "post": {
+        "tags": [
+          "interviews"
+        ],
+        "summary": "Consent",
+        "operationId": "consent_v1_interviews__interview_id__consent_post",
+        "parameters": [
+          {
+            "name": "interview_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Interview Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsentRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterviewOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/interviews/{interview_id}/start": {
+      "post": {
+        "tags": [
+          "interviews"
+        ],
+        "summary": "Start",
+        "operationId": "start_v1_interviews__interview_id__start_post",
+        "parameters": [
+          {
+            "name": "interview_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Interview Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StartOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/interviews/{interview_id}/messages": {
+      "post": {
+        "tags": [
+          "interviews"
+        ],
+        "summary": "Message",
+        "operationId": "message_v1_interviews__interview_id__messages_post",
+        "parameters": [
+          {
+            "name": "interview_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Interview Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MessageRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/interviews/{interview_id}/end": {
+      "post": {
+        "tags": [
+          "interviews"
+        ],
+        "summary": "End",
+        "operationId": "end_v1_interviews__interview_id__end_post",
+        "parameters": [
+          {
+            "name": "interview_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Interview Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterviewOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/interviews/{interview_id}/transcript": {
+      "get": {
+        "tags": [
+          "interviews"
+        ],
+        "summary": "Transcript",
+        "operationId": "transcript_v1_interviews__interview_id__transcript_get",
+        "parameters": [
+          {
+            "name": "interview_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Interview Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TranscriptOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ConsentRequest": {
+        "properties": {
+          "recording": {
+            "type": "boolean",
+            "title": "Recording"
+          },
+          "evaluation": {
+            "type": "boolean",
+            "const": true,
+            "title": "Evaluation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "recording",
+          "evaluation"
+        ],
+        "title": "ConsentRequest"
+      },
+      "CreateInterviewRequest": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "const": "practice",
+            "title": "Mode"
+          },
+          "config": {
+            "$ref": "#/components/schemas/InterviewConfig"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode",
+          "config"
+        ],
+        "title": "CreateInterviewRequest"
+      },
+      "Features": {
+        "properties": {
+          "brain_panel": {
+            "type": "boolean",
+            "title": "Brain Panel",
+            "default": false
+          },
+          "latency_hud": {
+            "type": "boolean",
+            "title": "Latency Hud",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "Features"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "InterviewConfig": {
+        "properties": {
+          "role_family": {
+            "type": "string",
+            "const": "ai_engineer",
+            "title": "Role Family"
+          },
+          "seniority": {
+            "$ref": "#/components/schemas/Seniority"
+          },
+          "type": {
+            "type": "string",
+            "const": "mixed",
+            "title": "Type"
+          },
+          "duration_min": {
+            "type": "integer",
+            "enum": [
+              5,
+              15,
+              30,
+              45
+            ],
+            "title": "Duration Min"
+          },
+          "persona": {
+            "type": "string",
+            "enum": [
+              "mentor",
+              "bar_raiser",
+              "startup_cto"
+            ],
+            "title": "Persona",
+            "default": "mentor"
+          },
+          "language": {
+            "type": "string",
+            "const": "en",
+            "title": "Language",
+            "default": "en"
+          },
+          "voice_enabled": {
+            "type": "boolean",
+            "const": false,
+            "title": "Voice Enabled",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "role_family",
+          "seniority",
+          "type",
+          "duration_min"
+        ],
+        "title": "InterviewConfig",
+        "description": "Values are limited to what Phase 1 can actually run; later phases widen them."
+      },
+      "InterviewMode": {
+        "type": "string",
+        "enum": [
+          "demo",
+          "practice",
+          "invited"
+        ],
+        "title": "InterviewMode"
+      },
+      "InterviewOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/InterviewMode"
+          },
+          "preset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preset"
+          },
+          "status": {
+            "$ref": "#/components/schemas/InterviewStatus"
+          },
+          "current_stage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Stage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "config": {
+            "$ref": "#/components/schemas/InterviewConfig"
+          },
+          "plan": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlanOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started At"
+          },
+          "ended_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ended At"
+          },
+          "end_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Reason"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "time_left_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Time Left S"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "mode",
+          "preset",
+          "status",
+          "current_stage",
+          "config",
+          "plan",
+          "started_at",
+          "ended_at",
+          "end_reason",
+          "created_at",
+          "time_left_s"
+        ],
+        "title": "InterviewOut"
+      },
+      "InterviewStatus": {
+        "type": "string",
+        "enum": [
+          "draft",
+          "planning",
+          "ready",
+          "live",
+          "interrupted",
+          "completed",
+          "evaluating",
+          "evaluated",
+          "failed",
+          "abandoned"
+        ],
+        "title": "InterviewStatus"
+      },
+      "MessageRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "MessageRequest"
+      },
+      "PlanOut": {
+        "properties": {
+          "plan_version": {
+            "type": "integer",
+            "title": "Plan Version"
+          },
+          "total_minutes": {
+            "type": "number",
+            "title": "Total Minutes"
+          },
+          "stages": {
+            "items": {
+              "$ref": "#/components/schemas/PlanStageOut"
+            },
+            "type": "array",
+            "title": "Stages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "plan_version",
+          "total_minutes",
+          "stages"
+        ],
+        "title": "PlanOut",
+        "description": "The plan without its seed questions, which the candidate must not see in advance."
+      },
+      "PlanStageOut": {
+        "properties": {
+          "stage": {
+            "$ref": "#/components/schemas/Stage"
+          },
+          "minutes": {
+            "type": "number",
+            "title": "Minutes"
+          },
+          "competencies": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Competencies"
+          }
+        },
+        "type": "object",
+        "required": [
+          "stage",
+          "minutes",
+          "competencies"
+        ],
+        "title": "PlanStageOut"
+      },
+      "Seniority": {
+        "type": "string",
+        "enum": [
+          "intern",
+          "junior",
+          "mid",
+          "senior",
+          "staff"
+        ],
+        "title": "Seniority"
+      },
+      "Speaker": {
+        "type": "string",
+        "enum": [
+          "interviewer",
+          "candidate",
+          "system"
+        ],
+        "title": "Speaker"
+      },
+      "Stage": {
+        "type": "string",
+        "enum": [
+          "intro",
+          "resume_deep_dive",
+          "technical",
+          "coding",
+          "system_design",
+          "behavioral",
+          "candidate_questions",
+          "wrap_up"
+        ],
+        "title": "Stage"
+      },
+      "StartOut": {
+        "properties": {
+          "livekit": {
+            "type": "null",
+            "title": "Livekit"
+          },
+          "interview": {
+            "$ref": "#/components/schemas/InterviewOut"
+          },
+          "features": {
+            "$ref": "#/components/schemas/Features",
+            "default": {
+              "brain_panel": false,
+              "latency_hud": false
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "interview"
+        ],
+        "title": "StartOut"
+      },
+      "TranscriptOut": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TurnOut"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "type": "null",
+            "title": "Next Cursor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "TranscriptOut"
+      },
+      "TurnOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "seq": {
+            "type": "integer",
+            "title": "Seq"
+          },
+          "speaker": {
+            "$ref": "#/components/schemas/Speaker"
+          },
+          "stage": {
+            "$ref": "#/components/schemas/Stage"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "start_offset_ms": {
+            "type": "integer",
+            "title": "Start Offset Ms"
+          },
+          "end_offset_ms": {
+            "type": "integer",
+            "title": "End Offset Ms"
+          },
+          "interrupted": {
+            "type": "boolean",
+            "title": "Interrupted"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "seq",
+          "speaker",
+          "stage",
+          "text",
+          "start_offset_ms",
+          "end_offset_ms",
+          "interrupted"
+        ],
+        "title": "TurnOut"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

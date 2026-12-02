@@ -6,8 +6,8 @@ The public, high-level view. Task-level detail lives in [docs/TASKS.md](docs/TAS
 Full spec pack: PRD, user flows, design, architecture, schema, API and acceptance criteria.
 
 ## 🚧 R1 — MVP (live demo)
-- [ ] Foundations: monorepo, CI, local stack
-- [ ] Adaptive interviewer engine (LangGraph) in text mode
+- [x] Foundations: monorepo, CI, local stack
+- [x] Adaptive interviewer engine (LangGraph) in text mode
 - [ ] JD/résumé personalization, question bank (RAG), auth, guest demo presets: **AI Engineer · Data Engineer · ML Engineer**
 - [ ] Evidence-linked evaluation + scorecard + eval suite in CI
 - [ ] Real-time voice (LiveKit): barge-in, captions, latency HUD
